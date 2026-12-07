@@ -3,7 +3,7 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>保坂綾乃 | PORTFOLIO</title>
+	<title>Kai PORTFOLIO</title>
 	<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
 	<style>
 		* { margin: 0; padding: 0; box-sizing: border-box; }
@@ -55,44 +55,52 @@
   .work-card { width: 100%; max-width: 528px; } /* カードを画面幅いっぱいに広げるよ */
   .work-card img { height: auto; } /* 写真の高さを自動にするよ */
 }
+/* カード全体をリンクにするよ ← 下線を消して、文字色をそのままにするよ */
+a.work-card { display: block; text-decoration: none; color: inherit; }
+/* 「サイトを見る →」の文字 */
+.work-link { color: #C98A4B; font-size: 13px; margin-top: 16px; }
 </style>
 </head>
 <body>
 	<main>
 		<section class="hero" aria-labelledby="hero-name">
 			<p class="hero-label">PORTFOLIO</p>
-			<h1 class="hero-name" id="hero-name">保坂綾乃</h1>
+			<h1 class="hero-name" id="hero-name">Kai
 			<p class="hero-catch">心がほっとするサイトをつくります。</p>
 			<p class="hero-intro">フリーランスのウェブデザイナーを目指して勉強中です。<br>あたたかくて、やさしいサイトをつくることが好きです。</p>
 		</section>
+<!-- Works -->
 <!-- Works -->
 <section class="works">
   <p class="works-label">WORKS</p>
   <h2 class="works-title">作品紹介</h2>
   <div class="works-list">
-    <div class="work-card">
+    <a class="work-card" href="https://ayano-hosaka.github.io/cafe-hinata/cafe-hinata.html" target="_blank">
       <img src="cafe-hero.png" alt="カフェ ひなた">
       <h3>カフェ ひなた</h3>
       <p>午後の光が差し込む、ほっとできる街のカフェ</p>
-    </div>
-    <div class="work-card">
+      <p class="work-link">サイトを見る →</p>
+    </a>
+    <a class="work-card" href="https://ayano-hosaka.github.io/tsumugi/" target="_blank">
       <img src="tsumugi-hero.png" alt="hair room つむぎ">
       <h3>hair room つむぎ</h3>
       <p>髪と、心に、余白を。自由が丘の小さなプライベートサロン</p>
-    </div>
+      <p class="work-link">サイトを見る →</p>
+    </a>
   </div>
-</section>     
+</section>
+
 <!-- About -->
 <section class="about">
   <p class="about-label">ABOUT</p>
   <h2 class="about-title">プロフィール</h2>
- <p class="about-text">保坂綾乃。フリーランスのウェブデザイナーを目指して、2026年11月から勉強中。カフェと美容室のサイトをデザインからコーディングまで作りました。大切にしているのは、色と余白で「ほっとする」気持ちを届けること。</p>
+ <p class="about-text">Kaiはフリーランスのウェブデザイナーを目指して、2026年11月から勉強中。カフェと美容室のサイトをデザインからコーディングまで作りました。大切にしているのは、色と余白で「ほっとする」気持ちを届けること。</p>
 </section>
 <!-- フッター -->
 <footer class="footer">
-  <p class="footer-name">保坂綾乃</p>
-  <p class="footer-contact">Mail: ayano.hosaka1022@gmail.com</p>
-  <p class="footer-copy">© 2026 保坂綾乃</p>
+  <p class="footer-name">Kai
+  <p class="footer-contact">Mail: Kai.1022.ocean@gmail.com</p>
+  <p class="footer-copy">© 2026 Kai
 </footer>
 </main>
 </body>
