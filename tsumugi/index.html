@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hair room つむぎ｜自由が丘のプライベートサロン</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Shippori+Mincho:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  body {
+    background: #F7F4EF;
+    color: #3E3A34;
+    font-family: "Zen Kaku Gothic New", sans-serif;
+  }
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 560px;
+    background-image: url("tsumugi-hero.jpg");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(62, 58, 52, 0.25);
+  }
+  .hero-inner {
+    position: relative;
+  }
+  .hero-title {
+    font-family: "Shippori Mincho", serif;
+    font-size: 48px;
+    font-weight: 500;
+    color: #FFFFFF;
+  }
+  .hero-title .en {
+    font-family: "Cormorant Garamond", serif;
+  }
+  .hero-catch {
+    font-family: "Shippori Mincho", serif;
+    font-size: 22px;
+    color: #FFFFFF;
+    margin-top: 28px;
+  }
+  .hero-btn {
+    display: inline-block;
+    margin-top: 48px;
+    padding: 16px 52px;
+    background: #A98A68;
+    color: #FFFFFF;
+    font-size: 15px;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    border-radius: 999px;
+  }
+  .concept {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 120px 24px;
+    display: flex;
+    align-items: center;
+    gap: 64px;
+  }
+  .concept-text {
+    flex: 1;
+  }
+  .section-en {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 16px;
+    letter-spacing: 0.35em;
+    color: #A98A68;
+  }
+  .section-title {
+    font-family: "Shippori Mincho", serif;
+    font-size: 32px;
+    font-weight: 500;
+    margin-top: 12px;
+  }
+  .concept-body {
+    font-size: 15px;
+    line-height: 2.2;
+    margin-top: 32px;
+  }
+  .concept-photo {
+    flex: 1;
+  }
+  .concept-photo img {
+    width: 100%;
+    display: block;
+  }
+/* ここからメニューセクション */
+.menu {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 120px 24px;
+  text-align: center; /* 見出しを真ん中に */
+}
+.menu-list {
+  max-width: 720px; /* リストの幅 */
+  margin: 56px auto 0;
+  text-align: left;
+}
+.menu-item {
+  display: flex; /* 名前と価格を横並びに */
+  justify-content: space-between; /* 両端に寄せて価格を右端へ */
+  align-items: baseline;
+  padding: 20px 4px;
+  border-bottom: 1px dotted #A98A68; /* 下に点線 */
+}
+.menu-name {
+  font-size: 16px;
+}
+.menu-price {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 20px;
+}
+/* ここからギャラリーセクション */
+.style {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 120px 24px;
+  text-align: center; /* 見出しを真ん中に */
+}
+.style-list {
+  display: flex; /* 写真を横並びにする */
+  gap: 24px; /* 写真と写真の間のすき間 */
+  margin-top: 56px;
+}
+.style-item {
+  flex: 1; /* 3枚が同じ幅に分かれる */
+}
+.style-item img {
+  width: 100%; /* 横幅いっぱいに広げる */
+  aspect-ratio: 3 / 4; /* 縦横比を3:4に固定する */
+  object-fit: cover; /* はみ出た部分を切り取って、枠にぴったり収める */
+  display: block; /* 画像の下のすき間を消す */
+}
+/* ここからスタイリスト紹介 */
+.stylist {
+  max-width: 1080px; /* 横幅の上限を1080pxにする */
+  margin: 0 auto; /* 左右の余白を自動で中央寄せにする */
+  padding: 120px 24px; /* 上下120px、左右24pxの余白を取る */
+  display: flex; /* 写真と文章を横並びにする */
+  align-items: center; /* 縦方向の真ん中で揃える */
+  gap: 64px; /* 写真と文章の間を64px空ける */
+}
+
+.stylist-photo {
+  flex: 1; /* 横幅を半分ずつにする */
+}
+
+.stylist-photo img {
+  width: 100%; /* 横幅いっぱいに広げる */
+  aspect-ratio: 3 / 4; /* 縦横比を3:4に固定する */
+  object-fit: cover; /* はみ出た部分を切り取って枠にぴったり収める */
+  display: block; /* 画像の下のすき間を消す */
+}
+
+.stylist-text {
+  flex: 1; /* 横幅を半分ずつにする */
+}
+
+.stylist-name {
+  font-family: "Shippori Mincho", serif; /* 明朝体にする */
+  font-size: 24px; /* 文字の大きさを24pxにする */
+  margin-top: 16px; /* 上に16pxの余白を取る */
+}
+
+.stylist-body {
+  font-size: 15px; /* 文字の大きさを15pxにする */
+  line-height: 2.2; /* 行と行の間を広めに取る */
+  margin-top: 24px; /* 上に24pxの余白を取る */
+}
+/* ここからアクセス・営業時間 */
+.access {
+  max-width: 1080px; /* 横幅の上限を1080pxにする */
+  margin: 0 auto; /* 左右の余白を自動で中央寄せにする */
+  padding: 120px 24px; /* 上下120px、左右24pxの余白を取る */
+  text-align: center; /* 文字を真ん中に揃える */
+}
+
+.access-info {
+  margin-top: 56px; /* 上に56pxの余白を取る */
+  font-size: 15px; /* 文字の大きさを15pxにする */
+  line-height: 2.2; /* 行と行の間を広めに取る */
+}
+/* ここからフッター */
+.footer {
+  background-color: #3E3A34; /* 背景をチャコールにする */
+  color: #F7F4EF; /* 文字を温かい白にする */
+  text-align: center; /* 文字を真ん中に揃える */
+  padding: 48px 24px; /* 上下48px、左右24pxの余白を取る */
+  font-size: 13px; /* 文字の大きさを13pxにする */
+  line-height: 2; /* 行と行の間を広めに取る */
+}
+.footer-name {
+  font-family: "Shippori Mincho", serif; /* 明朝体にする */
+  font-size: 20px; /* 文字の大きさを20pxにする */
+}
+
+.footer-copy {
+  font-size: 11px; /* 文字の大きさを11pxにする */
+}
+/* ここからスマホ対応（画面幅768px以下のときだけ適用） */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 36px; /* ヒーローの店名を小さくする */
+  }
+  .hero-catch {
+    font-size: 18px; /* キャッチコピーを小さくする */
+  }
+  .section-title {
+    font-size: 24px; /* 各セクションの見出しを小さくする */
+  }
+  .concept,
+  .menu,
+  .style,
+  .stylist,
+  .access {
+    padding: 80px 24px; /* 上下の余白を少しせまくする */
+  }
+  .concept {
+    flex-direction: column; /* 写真と文章を縦並びにする */
+    gap: 32px; /* 写真と文章の間を32pxにする */
+  }
+  .stylist {
+    flex-direction: column; /* 写真と文章を縦並びにする */
+    gap: 32px; /* 写真と文章の間を32pxにする */
+  }
+  .style-list {
+    flex-direction: column; /* ギャラリーの写真を縦並びにする */
+  }
+}
+.style-caption {
+  font-family: "Shippori Mincho", serif; /* 明朝体にする */
+  font-size: 14px; /* 文字の大きさを14pxにする */
+  margin-top: 16px; /* 写真との間を16px空ける */
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <h1 class="hero-title"><span class="en">hair room</span> つむぎ</h1>
+    <p class="hero-catch">髪と、心に、余白を。</p>
+    <a class="hero-btn" href="#">ご予約はこちら</a>
+  </div>
+</header>
+
+<section class="concept">
+  <div class="concept-text">
+    <p class="section-en">CONCEPT</p>
+    <h2 class="section-title">髪を整える時間は、心を整える時間。</h2>
+    <p class="concept-body">
+      つむぎは、1日数名だけをお迎えする小さなサロンです。<br>
+      急がず、騒がず、あなたの髪と静かに向き合います。
+    </p>
+  </div>
+  <div class="concept-photo">
+    <img src="tsumugi-concept.jpg" alt="つむぎの店内の様子">
+  </div>
+</section><!-- ここからメニューセクション -->
+<section class="menu">
+  <p class="section-en">MENU</p>
+  <h2 class="section-title">メニュー・料金</h2>
+  <div class="menu-list">
+    <div class="menu-item">
+      <span class="menu-name">カット</span>
+      <span class="menu-price">¥6,600</span>
+    </div>
+    <div class="menu-item">
+      <span class="menu-name">カラー</span>
+      <span class="menu-price">¥8,800</span>
+    </div>
+    <div class="menu-item">
+      <span class="menu-name">カット＋カラー</span>
+      <span class="menu-price">¥14,300</span>
+    </div>
+    <div class="menu-item">
+      <span class="menu-name">トリートメント</span>
+      <span class="menu-price">¥4,400</span>
+    </div>
+    <div class="menu-item">
+      <span class="menu-name">ヘッドスパ（30分）</span>
+      <span class="menu-price">¥5,500</span>
+    </div>
+  </div>
+</section>
+<!-- ここからギャラリーセクション -->
+<section class="style">
+  <p class="section-en">STYLE</p>
+  <h2 class="section-title">スタイルギャラリー</h2>
+<div class="style-list">
+  <div class="style-item">
+    <img src="tsumugi-style1.jpg" alt="スタイル写真1">
+    <p class="style-caption">透明感グレージュロング</p>
+  </div>
+  <div class="style-item">
+    <img src="tsumugi-style2.jpg" alt="スタイル写真2">
+    <p class="style-caption">切りっぱなしボブ</p>
+  </div>
+  <div class="style-item">
+    <img src="tsumugi-style3.jpg" alt="スタイル写真3">
+    <p class="style-caption">ゆるふわミディアム</p>
+  </div>
+</div>
+</section>
+
+<!-- ここからスタイリスト紹介 -->
+<section class="stylist">
+  <div class="stylist-photo">
+    <img src="stylist.webp" alt="店主 紬">
+  </div>
+  <div class="stylist-text">
+    <p class="section-en">STYLIST</p>
+    <h2 class="section-title">スタイリスト紹介</h2>
+    <p class="stylist-name">店主 紬</p>
+    <p class="stylist-body">表参道のサロンで12年勤務したのち、2023年に「つむぎ」をオープン。「似合う」と「心地いい」の両方を大切に、骨格と髪質に合わせた提案をします。</p>
+  </div>
+</section>
+<!-- ここからアクセス・営業時間 -->
+<section class="access">
+  <p class="section-en">ACCESS</p>
+  <h2 class="section-title">アクセス・営業時間</h2>
+  <p class="access-info">
+    東京都・自由が丘駅から徒歩4分<br>
+    営業時間　10:00–19:00<br>
+    定休日　月曜・第3火曜<br>
+    完全予約制（2席）
+  </p>
+</section>
+<!-- ここからフッター -->
+<footer class="footer">
+<p class="footer-name">hair room つむぎ</p>
+  <p>東京都・自由が丘駅から徒歩4分　営業時間 10:00–19:00　定休日 月曜・第3火曜</p>
+ <p class="footer-copy">© hair room つむぎ</p>
+</footer>
+</body>
+</html>
