@@ -20,7 +20,7 @@
 /* 作品紹介の見出し */
 .works-title { font-family: "Shippori Mincho", serif; font-size: 32px; margin-bottom: 48px; }
 /* カードを横に2つ並べる ← 横並びにする魔法だよ */
-.works-list { display: flex; justify-content: center; gap: 24px; }
+.works-list { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
 /* カード1つ分 */
 .work-card { width: 528px; text-align: left; }
 /* カードの写真 ← 高さをそろえて、はみ出た分を切るよ */
@@ -87,6 +87,12 @@ a.work-card { display: block; text-decoration: none; color: inherit; }
       <p>髪と、心に、余白を。自由が丘の小さなプライベートサロン</p>
       <p class="work-link">サイトを見る →</p>
     </a>
+	 <a class="work-card" href="https://kai-design-jp.github.io/hanauta/" target="_blank">
+  <img src="hanauta/hero.webp" alt="花屋 はなうた">
+  <h3>花屋 はなうた</h3>
+  <p>花と暮らす、わたしのご褒美時間。季節の花を、あなたの暮らしに。</p>
+  <p class="work-link">サイトを見る →</p>
+</a> 
   </div>
 </section>
 
@@ -94,7 +100,7 @@ a.work-card { display: block; text-decoration: none; color: inherit; }
 <section class="about">
   <p class="about-label">ABOUT</p>
   <h2 class="about-title">プロフィール</h2>
- <p class="about-text">Kaiはフリーランスのウェブデザイナーを目指して、2026年11月から勉強中。カフェと美容室のサイトをデザインからコーディングまで作りました。大切にしているのは、色と余白で「ほっとする」気持ちを届けること。</p>
+ <p class="about-text">Kaiはフリーランスのウェブデザイナーを目指して、2026年11月から勉強中。カフェと美容室と花屋のサイトをデザインからコーディングまで作りました。大切にしているのは、色と余白で「ほっとする」気持ちを届けること。</p>
 </section>
 <!-- フッター -->
 <footer class="footer">
