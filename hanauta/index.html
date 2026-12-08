@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>花屋 はなうた | 花と暮らす、わたしのご褒美時間。</title>
+<!-- Google Fonts：英字見出し・和文見出し・本文 -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* 全体のリセット：余白をゼロにして、幅の計算をわかりやすくする */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  /* ページ全体の基本設定 */
+  body {
+    font-family: 'Zen Kaku Gothic New', sans-serif; /* 本文フォント */
+    color: #4A3F35; /* メインの文字色 */
+    background: #FBF7F1; /* ページの背景色 */
+  }
+
+  /* ヒーロー：写真を背景にした一番上のセクション */
+  .hero {
+    position: relative; /* 文字を写真の上に重ねるための基準 */
+    height: 800px; /* セクションの高さ */
+    background-image: url('hero.webp'); /* 背景の写真 */
+    background-size: cover; /* 写真をセクションいっぱいに広げる */
+    background-position: center; /* 写真の真ん中を表示する */
+    display: flex; /* 中の文字を縦に並べる */
+    align-items: center; /* 上下の真ん中にそろえる */
+  }
+
+  /* ヒーローの黒いオーバーレイ：写真の上にうすく黒を重ねて文字を読みやすくする */
+  .hero::before {
+    content: ''; /* 中身は空っぽの箱 */
+    position: absolute; /* ヒーローいっぱいに広げる */
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.35); /* 黒を35%の濃さで重ねる */
+  }
+
+  /* ヒーローの中の文字の箱 */
+  .hero-inner {
+    position: relative; /* オーバーレイより前に出す */
+    margin-left: 120px; /* 左の余白 */
+    color: #FFFFFF; /* 文字は白 */
+  }
+
+  .hero-label {
+    font-family: 'Cormorant Garamond', serif; /* 英字フォント */
+    font-size: 16px;
+    letter-spacing: 4px; /* 文字の間隔を広げる */
+    margin-bottom: 24px; /* 下の余白 */
+  }
+
+  .hero-shop {
+    font-family: 'Shippori Mincho', serif; /* 和文見出しフォント */
+    font-size: 32px;
+    font-weight: 500;
+    margin-bottom: 32px;
+  }
+
+  .hero-catch {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.4; /* 行の高さ */
+    margin-bottom: 24px;
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    margin-bottom: 48px;
+  }
+
+  /* ピンクのボタン（あとで他のセクションでも使い回す） */
+  .btn {
+    display: inline-block; /* 幅と高さを指定できるボタンにする */
+    width: 280px;
+    height: 56px;
+    line-height: 56px; /* 文字をボタンの真ん中の高さにする */
+    text-align: center; /* 文字を真ん中に */
+    background: #C97B84; /* アクセントのピンク */
+    color: #FFFFFF; /* 文字は白 */
+    font-size: 18px;
+    font-weight: 500;
+    text-decoration: none; /* 下線を消す */
+    border-radius: 28px; /* 角を丸くする（高さの半分） */
+  }
+/* お悩みセクション：背景は温かい白 */
+.troubles {
+  background: #FBF7F1; /* セクションの背景色 */
+  padding: 80px 0 90px; /* 上下の余白 */
+  text-align: center; /* 中身を真ん中に */
+}
+/* お悩みの見出し */
+.troubles-title {
+  font-family: 'Shippori Mincho', serif; /* 和文見出しフォント */
+  font-size: 32px; /* 文字の大きさ */
+  font-weight: 700; /* 太字 */
+  color: #4A3F35; /* メインの文字色 */
+  margin-bottom: 60px; /* カードとの間 */
+}
+/* 3つのカードを横に並べる箱 */
+.troubles-cards {
+  display: flex; /* カードを横並びにする */
+  justify-content: center; /* 真ん中にそろえる */
+  gap: 60px; /* カードとカードの間 */
+}
+/* お悩みカード：白いカード */
+.trouble-card {
+  width: 360px; /* カードの幅 */
+  background: #FFFFFF; /* カードは白 */
+  border-radius: 16px; /* 角を丸くする */
+  padding: 40px 32px; /* カードの中の余白 */
+  font-size: 16px; /* 文字の大きさ */
+  line-height: 1.8; /* 行の高さ */
+  text-align: center; /* 文字を真ん中に */
+}
+/* おすすめブーケ：背景は白 */
+.bouquet {
+  background: #FFFFFF; /* セクションの背景色 */
+  padding: 80px 0 90px; /* 上下の余白 */
+  text-align: center; /* 中身を真ん中に */
+}
+/* ブーケの見出し */
+.bouquet-title {
+  font-family: 'Shippori Mincho', serif; /* 和文見出しフォント */
+  font-size: 32px; /* 文字の大きさ */
+  font-weight: 700; /* 太字 */
+  color: #4A3F35; /* メインの文字色 */
+  margin-bottom: 60px; /* カードとの間 */
+}
+/* 3つのブーケカードを横に並べる箱 */
+.bouquet-cards {
+  display: flex; /* カードを横並びにする */
+  justify-content: center; /* 真ん中にそろえる */
+  gap: 60px; /* カードとカードの間 */
+}
+/* ブーケカード */
+.bouquet-card {
+  width: 360px; /* カードの幅 */
+  background: #FBF7F1; /* カードの背景は温かい白 */
+  border-radius: 16px; /* 角を丸くする */
+  overflow: hidden; /* 写真のはみ出しを隠す */
+  padding-bottom: 32px; /* カードの下の余白 */
+}
+/* ブーケの写真 */
+.bouquet-card img {
+  width: 100%; /* カードの幅いっぱい */
+  height: 240px; /* 写真の高さ */
+  object-fit: cover; /* 写真をきれいに切り取る */
+  display: block; /* 下のすき間を消す */
+}
+/* ブーケの名前 */
+.bouquet-name {
+  font-family: 'Shippori Mincho', serif; /* 和文見出しフォント */
+  font-size: 20px; /* 文字の大きさ */
+  color: #4A3F35; /* メインの文字色 */
+  margin: 24px 0 8px; /* 上下の余白 */
+}
+/* ブーケの値段 */
+.bouquet-price {
+  font-size: 18px; /* 文字の大きさ */
+  font-weight: 700; /* 太字 */
+  color: #C97B84; /* アクセントのピンク */
+  margin-bottom: 12px; /* 下の余白 */
+}
+/* ブーケの説明 */
+.bouquet-desc {
+  font-size: 15px; /* 文字の大きさ */
+  line-height: 1.8; /* 行の高さ */
+  padding: 0 24px; /* 左右の余白 */
+}
+/* 選ばれる理由：背景は温かい白 */
+.reasons {
+  background: #FBF7F1; /* セクションの背景色 */
+  padding: 70px 0 90px; /* 上下の余白 */
+  text-align: center; /* 中身を真ん中に */
+}
+/* 英字のラベル */
+.reasons-label {
+  font-family: 'Cormorant Garamond', serif; /* 英字フォント */
+  font-size: 16px; /* 文字の大きさ */
+  letter-spacing: 4px; /* 文字の間隔を広げる */
+  color: #C97B84; /* アクセントのピンク */
+  margin-bottom: 10px; /* 見出しとの間 */
+}
+/* 選ばれる理由の見出し */
+.reasons-title {
+  font-family: 'Shippori Mincho', serif; /* 和文見出しフォント */
+  font-size: 32px; /* 文字の大きさ */
+  font-weight: 700; /* 太字 */
+  color: #4A3F35; /* メインの文字色 */
+  margin-bottom: 60px; /* カードとの間 */
+}
+/* 3つの理由を横に並べる箱 */
+.reasons-cards {
+  display: flex; /* カードを横並びにする */
+  justify-content: center; /* 真ん中にそろえる */
+  gap: 60px; /* カードとカードの間 */
+}
+/* 理由カード */
+.reason-card {
+  width: 360px; /* カードの幅 */
+  text-align: center; /* 文字を真ん中に */
+}
+/* ピンクの丸い数字 */
+.reason-num {
+  width: 64px; /* 丸の幅 */
+  height: 64px; /* 丸の高さ */
+  border-radius: 50%; /* 丸くする */
+  background: #C97B84; /* アクセントのピンク */
+  color: #FFFFFF; /* 数字は白 */
+  font-size: 20px; /* 数字の大きさ */
+  line-height: 64px; /* 数字を丸の真ん中の高さにする */
+  margin: 0 auto 26px; /* 左右は真ん中、下の余白 */
+}
+/* 理由のタイトル */
+.reason-name {
+  font-family: 'Shippori Mincho', serif; /* 和文見出しフォント */
+  font-size: 20px; /* 文字の大きさ */
+  color: #4A3F35; /* メインの文字色 */
+  margin-bottom: 12px; /* 説明との間 */
+}
+/* 理由の説明 */
+.reason-desc {
+  font-size: 15px; /* 文字の大きさ */
+  line-height: 1.8; /* 行の高さ */
+}
+/* お客様の声：背景は白 */
+.voice {
+  background: #FFFFFF; /* セクションの背景色 */
+  padding: 70px 0 90px; /* 上下の余白 */
+  text-align: center; /* 中身を真ん中に */
+}
+/* 英字のラベル */
+.voice-label {
+  font-family: 'Cormorant Garamond', serif; /* 英字フォント */
+  font-size: 16px; /* 文字の大きさ */
+  letter-spacing: 4px; /* 文字の間隔を広げる */
+  color: #C97B84; /* アクセントのピンク */
+  margin-bottom: 10px; /* 見出しとの間 */
+}
+/* お客様の声の見出し */
+.voice-title {
+  font-family: 'Shippori Mincho', serif; /* 和文見出しフォント */
+  font-size: 32px; /* 文字の大きさ */
+  font-weight: 700; /* 太字 */
+  color: #4A3F35; /* メインの文字色 */
+  margin-bottom: 60px; /* カードとの間 */
+}
+/* 2つの声カードを横に並べる箱 */
+.voice-cards {
+  display: flex; /* カードを横並びにする */
+  justify-content: center; /* 真ん中にそろえる */
+  gap: 80px; /* カードとカードの間 */
+}
+/* 声カード */
+.voice-card {
+  width: 560px; /* カードの幅 */
+  height: 220px; /* カードの高さ */
+  background: #FBF7F1; /* カードの背景は温かい白 */
+  border-radius: 16px; /* 角を丸くする */
+  padding: 40px; /* カードの中の余白 */
+  text-align: left; /* 文字は左そろえ */
+  display: flex; /* 感想と名前を縦に並べる */
+  flex-direction: column; /* 縦方向に並べる */
+  justify-content: space-between; /* 感想を上に、名前を下に */
+}
+/* 感想の文 */
+.voice-quote {
+  font-size: 16px; /* 文字の大きさ */
+  line-height: 1.8; /* 行の高さ */
+}
+/* お客様の名前 */
+.voice-name {
+  font-size: 14px; /* 文字の大きさ */
+  color: #C97B84; /* アクセントのピンク */
+}
+/* ご注文の流れ：背景は温かい白 */
+.flow {
+  background: #FBF7F1; /* セクションの背景色 */
+  padding: 70px 0 90px; /* 上下の余白 */
+  text-align: center; /* 中身を真ん中に */
+}
+/* 英字のラベル */
+.flow-label {
+  font-family: 'Cormorant Garamond', serif; /* 英字フォント */
+  font-size: 16px; /* 文字の大きさ */
+  letter-spacing: 4px; /* 文字の間隔を広げる */
+  color: #C97B84; /* アクセントのピンク */
+  margin-bottom: 10px; /* 見出しとの間 */
+}
+/* ご注文の流れの見出し */
+.flow-title {
+  font-family: 'Shippori Mincho', serif; /* 和文見出しフォント */
+  font-size: 32px; /* 文字の大きさ */
+  font-weight: 700; /* 太字 */
+  color: #4A3F35; /* メインの文字色 */
+  margin-bottom: 60px; /* カードとの間 */
+}
+/* 3つのステップを横に並べる箱 */
+.flow-cards {
+  display: flex; /* カードを横並びにする */
+  justify-content: center; /* 真ん中にそろえる */
+  gap: 60px; /* カードとカードの間 */
+}
+/* ステップカード */
+.flow-card {
+  width: 360px; /* カードの幅 */
+  text-align: center; /* 文字を真ん中に */
+}
+/* ピンクの丸い数字 */
+.flow-num {
+  width: 64px; /* 丸の幅 */
+  height: 64px; /* 丸の高さ */
+  border-radius: 50%; /* 丸くする */
+  background: #C97B84; /* アクセントのピンク */
+  color: #FFFFFF; /* 数字は白 */
+  font-size: 20px; /* 数字の大きさ */
+  line-height: 64px; /* 数字を丸の真ん中の高さにする */
+  margin: 0 auto 26px; /* 左右は真ん中、下の余白 */
+}
+/* ステップのタイトル */
+.flow-name {
+  font-family: 'Shippori Mincho', serif; /* 和文見出しフォント */
+  font-size: 20px; /* 文字の大きさ */
+  color: #4A3F35; /* メインの文字色 */
+  margin-bottom: 12px; /* 説明との間 */
+}
+/* ステップの説明 */
+.flow-desc {
+  font-size: 15px; /* 文字の大きさ */
+  line-height: 1.8; /* 行の高さ */
+}
+/* ボタンの箱 */
+.flow-btn {
+  margin-top: 44px; /* カードとの間 */
+}
+/* 店舗情報：背景は白 */
+.access {
+  background: #FFFFFF; /* セクションの背景色 */
+  padding: 70px 0 90px; /* 上下の余白 */
+  text-align: center; /* 中身を真ん中に */
+}
+/* 英字のラベル */
+.access-label {
+  font-family: 'Cormorant Garamond', serif; /* 英字フォント */
+  font-size: 16px; /* 文字の大きさ */
+  letter-spacing: 4px; /* 文字の間隔を広げる */
+  color: #C97B84; /* アクセントのピンク */
+  margin-bottom: 10px; /* 見出しとの間 */
+}
+/* 店舗情報の見出し */
+.access-title {
+  font-family: 'Shippori Mincho', serif; /* 和文見出しフォント */
+  font-size: 32px; /* 文字の大きさ */
+  font-weight: 700; /* 太字 */
+  color: #4A3F35; /* メインの文字色 */
+  margin-bottom: 40px; /* 店名との間 */
+}
+/* 店の名前 */
+.access-shop {
+  font-family: 'Shippori Mincho', serif; /* 和文見出しフォント */
+  font-size: 20px; /* 文字の大きさ */
+  color: #4A3F35; /* メインの文字色 */
+  margin-bottom: 16px; /* 住所との間 */
+}
+/* 住所・営業時間・配達の3行 */
+.access-info {
+  font-size: 16px; /* 文字の大きさ */
+  line-height: 2; /* 行の高さ */
+}
+/* フッター：背景はチャコールブラウン */
+.footer {
+  background: #4A3F35; /* フッターの背景色 */
+  color: #FFFFFF; /* 文字は白 */
+  padding: 60px 0 40px; /* 上下の余白 */
+  text-align: center; /* 中身を真ん中に */
+}
+/* フッターの店名 */
+.footer-shop {
+  font-family: 'Shippori Mincho', serif; /* 和文見出しフォント */
+  font-size: 20px; /* 文字の大きさ */
+  margin-bottom: 16px; /* 住所との間 */
+}
+/* フッターの住所・営業時間・Instagram */
+.footer-info {
+  font-size: 14px; /* 文字の大きさ */
+  margin-bottom: 32px; /* ボタンとの間 */
+}
+/* フッターのボタンの箱 */
+.footer-btn {
+  margin-bottom: 32px; /* コピーライトとの間 */
+}
+/* コピーライト */
+.footer-copy {
+  font-size: 12px; /* 文字の大きさ */
+  opacity: 0.8; /* 少しうすくする */
+}
+/* スマホ用の設定：画面の幅が768px以下のときにだけ適用される */
+@media (max-width: 768px) {
+  /* ヒーロー：高さを自動にして、文字を小さくする */
+  .hero {
+    height: auto; /* 高さを自動にする */
+    padding: 100px 0; /* 上下の余白 */
+  }
+  .hero-inner {
+    margin-left: 0; /* 左の大きな余白をなくす */
+    padding: 0 24px; /* 左右に少し余白 */
+  }
+  .hero-shop {
+    font-size: 24px; /* 店名を小さくする */
+  }
+  .hero-catch {
+    font-size: 32px; /* キャッチコピーを小さくする */
+  }
+  .hero-sub {
+    font-size: 16px; /* サブコピーを小さくする */
+  }
+  /* 見出しを少し小さくする */
+  .troubles-title, .bouquet-title, .reasons-title, .voice-title, .flow-title, .access-title {
+    font-size: 28px;
+  }
+  /* セクションの左右に余白をつける */
+  .troubles, .bouquet, .reasons, .voice, .flow, .access, .footer {
+    padding-left: 20px; /* 左の余白 */
+    padding-right: 20px; /* 右の余白 */
+  }
+  /* カードの箱を縦並びにする */
+  .troubles-cards, .bouquet-cards, .reasons-cards, .voice-cards, .flow-cards {
+    flex-direction: column; /* 縦に並べる */
+    align-items: center; /* 真ん中にそろえる */
+    gap: 24px; /* カードとカードの間 */
+  }
+  /* カードの幅を画面いっぱいにする */
+  .trouble-card, .bouquet-card, .reason-card, .flow-card {
+    width: 100%;
+  }
+  /* お客様の声カード：幅いっぱい＋高さを自動にする */
+  .voice-card {
+    width: 100%;
+    height: auto; /* 高さを自動にする */
+  }
+}
+</style>
+</head>
+<body>
+
+  <!-- ヒーロー -->
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="hero-label">FLOWER SHOP</p>
+      <p class="hero-shop">花屋 はなうた</p>
+      <h1 class="hero-catch">花と暮らす、わたしのご褒美時間。</h1>
+      <p class="hero-sub">季節の花を、あなたの暮らしに。</p>
+      <a class="btn" href="#">ブーケを注文する</a>
+    </div>
+  </section>
+<!-- お悩み -->
+<section class="troubles">
+  <h2 class="troubles-title">こんなお悩み、ありませんか？</h2>
+  <div class="troubles-cards">
+    <div class="trouble-card">花を贈りたいけど、何を選べばいいかわからない</div>
+    <div class="trouble-card">相手の好みに合うか、不安で決められない</div>
+    <div class="trouble-card">予算に合うか心配で、なかなかお店に入れない</div>
+  </div>
+</section>
+<!-- おすすめブーケ -->
+<section class="bouquet">
+  <h2 class="bouquet-title">おすすめブーケ</h2>
+  <div class="bouquet-cards">
+    <div class="bouquet-card">
+      <img src="bouquet-s.webp" alt="季節のブーケ S">
+      <p class="bouquet-name">季節のブーケ S</p>
+      <p class="bouquet-price">¥3,300</p>
+      <p class="bouquet-desc">食卓や玄関に飾る、小さな幸せ</p>
+    </div>
+    <div class="bouquet-card">
+      <img src="bouquet-m.webp" alt="季節のブーケ M">
+      <p class="bouquet-name">季節のブーケ M</p>
+      <p class="bouquet-price">¥5,500</p>
+      <p class="bouquet-desc">誕生日や記念日に、贈る相手の好きな色で</p>
+    </div>
+    <div class="bouquet-card">
+      <img src="bouquet-l.webp" alt="季節のブーケ L">
+      <p class="bouquet-name">季節のブーケ L</p>
+      <p class="bouquet-price">¥8,800</p>
+      <p class="bouquet-desc">特別な日に、ボリュームたっぷりの華やかさを</p>
+    </div>
+  </div>
+</section>
+<!-- はなうたが選ばれる理由 -->
+<section class="reasons">
+  <p class="reasons-label">WHY HANAUTA</p>
+  <h2 class="reasons-title">はなうたが選ばれる理由</h2>
+  <div class="reasons-cards">
+    <div class="reason-card">
+      <p class="reason-num">01</p>
+      <h3 class="reason-name">季節の花を中心に</h3>
+      <p class="reason-desc">今いちばんきれいな花を、その日の気分で選べます</p>
+    </div>
+    <div class="reason-card">
+      <p class="reason-num">02</p>
+      <h3 class="reason-name">予算に合わせて束ねます</h3>
+      <p class="reason-desc">¥3,000から、ご希望の金額でお作りします</p>
+    </div>
+    <div class="reason-card">
+      <p class="reason-num">03</p>
+      <h3 class="reason-name">贈るシーンに合わせた提案</h3>
+      <p class="reason-desc">誕生日、お祝い、お見舞い。相手に伝わる花選びをお手伝いします</p>
+    </div>
+  </div>
+</section>
+<!-- お客様の声 -->
+<section class="voice">
+  <p class="voice-label">VOICE</p>
+  <h2 class="voice-title">お客様の声</h2>
+  <div class="voice-cards">
+    <div class="voice-card">
+      <p class="voice-quote">「母の誕生日に贈ったら、電話越しに喜ぶ声が聞けて嬉しかったです」</p>
+      <p class="voice-name">30代・女性</p>
+    </div>
+    <div class="voice-card">
+      <p class="voice-quote">「いつも『おまかせで』とお願いしています。毎回ちがう可愛さで、届くのが楽しみです」</p>
+      <p class="voice-name">20代・女性</p>
+    </div>
+  </div>
+</section>
+<!-- ご注文の流れ -->
+<section class="flow">
+  <p class="flow-label">HOW TO ORDER</p>
+  <h2 class="flow-title">ご注文の流れ</h2>
+  <div class="flow-cards">
+    <div class="flow-card">
+      <p class="flow-num">01</p>
+      <h3 class="flow-name">相談する</h3>
+      <p class="flow-desc">店頭・電話・InstagramのDMで、贈る相手や予算を教えてください</p>
+    </div>
+    <div class="flow-card">
+      <p class="flow-num">02</p>
+      <h3 class="flow-name">お花を選ぶ</h3>
+      <p class="flow-desc">季節の花から、イメージに合うものを一緒に選びます</p>
+    </div>
+    <div class="flow-card">
+      <p class="flow-num">03</p>
+      <h3 class="flow-name">受け取る・届ける</h3>
+      <p class="flow-desc">店頭でのお渡し、または市内配達（¥500〜）が選べます</p>
+    </div>
+  </div>
+  <div class="flow-btn">
+    <a class="btn" href="#">ブーケを注文する</a>
+  </div>
+</section>
+<!-- 店舗情報 -->
+<section class="access">
+  <p class="access-label">ACCESS</p>
+  <h2 class="access-title">店舗情報</h2>
+  <p class="access-shop">花屋 はなうた</p>
+  <p class="access-info">甲府駅から徒歩6分<br>営業時間 10:00–19:00（水曜定休）<br>市内配達あり（¥500〜）</p>
+</section>
+<!-- フッター -->
+<footer class="footer">
+  <p class="footer-shop">花屋 はなうた</p>
+  <p class="footer-info">甲府駅から徒歩6分 ／ 10:00–19:00（水曜定休）／ Instagram @hanauta</p>
+  <div class="footer-btn">
+    <a class="btn" href="#">ブーケを注文する</a>
+  </div>
+  <p class="footer-copy">© 2026 花屋 はなうた</p>
+</footer>
+</body>
+</html>
