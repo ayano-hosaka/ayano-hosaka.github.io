@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ウェディングヴィラ ルミエール | 河口湖のほとりの小さなウェディングヴィラ</title>
+<!-- Google Fonts（無料フォントを読み込む） -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== 基本設定 ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; } /* ブラウザの初期の余白を消す */
+body {
+  background-color: #FDFBF7; /* ページ全体の背景色（温かい白） */
+  color: #4A3F35; /* 文字の色（チャコールブラウン） */
+  font-family: "Zen Kaku Gothic New", sans-serif; /* 本文のフォント */
+}
+img { max-width: 100%; display: block; }
+
+/* ===== ヒーロー ===== */
+.hero {
+  position: relative; /* グラデーションを重ねるための基準 */
+  height: 800px; /* ヒーローの高さ */
+  background-image: url("hero.webp"); /* ヒーロー写真 */
+  background-size: cover; /* 写真を枠いっぱいに広げる */
+  background-position: center; /* 写真の真ん中を表示 */
+  display: flex; /* 文字を並べるための設定 */
+  flex-direction: column; /* 文字を縦に並べる */
+  justify-content: flex-end; /* 文字を下寄せにする */
+  padding: 0 80px 90px; /* 左80px・下90pxの余白 */
+  color: #FFFFFF; /* 文字を白にする */
+}
+/* 下からかかるグラデーション（文字を読みやすくする） */
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(to top, rgba(74, 63, 53, 1), rgba(74, 63, 53, 0));
+  opacity: 0.55; /* グラデーション全体を55%の濃さにする */
+  pointer-events: none; /* クリックの邪魔をしない */
+}
+.hero > * { position: relative; z-index: 1; } /* 文字をグラデーションより前に出す */
+.hero-en {
+  font-family: "Cormorant Garamond", serif; /* 英字のフォント */
+  font-size: 28px;
+  letter-spacing: 0.08em; /* 文字の間隔を少し広げる */
+  margin-bottom: 16px;
+}
+.hero-title {
+  font-family: "Shippori Mincho", serif; /* 和文見出しのフォント */
+  font-size: 48px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+.hero-catch {
+  font-family: "Shippori Mincho", serif;
+  font-size: 24px;
+  margin-bottom: 36px;
+}
+/* ボタン（ヒーローとフッターで同じものを使う） */
+.btn {
+  display: inline-block;
+  width: 240px; /* ボタンの幅 */
+  padding: 18px 0; /* ボタンの上下の余白 */
+  background-color: #C2A878; /* ボタンの色（ゴールド） */
+  color: #FFFFFF; /* ボタンの文字色（白） */
+  font-family: "Shippori Mincho", serif;
+  font-size: 18px;
+  text-align: center; /* 文字を真ん中に */
+  text-decoration: none; /* 下線を消す */
+  border-radius: 28px; /* 角を丸くする */
+}
+/* ===== セクション共通 ===== */
+.section {
+  padding: 80px 0; /* セクションの上下の余白 */
+  text-align: center; /* 文字を真ん中に */
+}
+.section-title {
+  font-family: "Shippori Mincho", serif; /* 和文見出しのフォント */
+  font-size: 32px;
+  font-weight: 600;
+  margin-bottom: 56px; /* 見出しとカードの間隔 */
+}
+/* ===== お悩み ===== */
+.cards {
+  display: flex; /* カードを横に並べる */
+  justify-content: center; /* カードを真ん中に寄せる */
+  gap: 48px; /* カードとカードの間隔 */
+}
+.card {
+  width: 384px; /* カードの幅 */
+  min-height: 280px; /* カードの高さ（最低） */
+  background-color: #FFFFFF; /* カードの色（白） */
+  border-radius: 16px; /* 角を丸くする */
+  display: flex;
+  align-items: center; /* 文字を上下の真ん中に */
+  justify-content: center; /* 文字を左右の真ん中に */
+  padding: 32px 24px; /* カードの中の余白 */
+  font-size: 16px;
+  line-height: 1.8; /* 行の間隔 */
+}
+/* ===== ウェディングプラン ===== */
+.plan .section-title { margin-bottom: 16px; } /* プランだけ、見出しとサブ見出しの間をせまくする */
+.section-sub {
+  font-size: 16px;
+  margin-bottom: 56px; /* サブ見出しとカードの間隔 */
+}
+.plan-cards {
+  display: flex; /* カードを横に並べる */
+  justify-content: center; /* カードを真ん中に寄せる */
+  gap: 48px; /* カードとカードの間隔 */
+}
+.plan-card {
+  width: 384px; /* カードの幅 */
+  background-color: #FFFFFF; /* カードの色（白） */
+  border-radius: 16px; /* 角を丸くする */
+  padding: 40px 28px; /* カードの中の余白 */
+  text-align: center; /* 文字を真ん中に */
+}
+.plan-name {
+  font-family: "Shippori Mincho", serif; /* 和文見出しのフォント */
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.plan-guests {
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+.plan-price {
+  font-family: "Shippori Mincho", serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: #C2A878; /* 価格をゴールドにする */
+  margin-bottom: 20px;
+}
+.plan-desc {
+  font-size: 16px;
+  line-height: 1.8; /* 行の間隔 */
+}
+/* ===== 選ばれる理由 ===== */
+.reason-card {
+  width: 384px; /* カードの幅 */
+  background-color: #FFFFFF; /* カードの色（白） */
+  border-radius: 16px; /* 角を丸くする */
+  padding: 40px 28px; /* カードの中の余白 */
+  text-align: center; /* 文字を真ん中に */
+}
+.reason-title {
+  font-family: "Shippori Mincho", serif; /* 和文見出しのフォント */
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.reason-desc {
+  font-size: 16px;
+  line-height: 1.8; /* 行の間隔 */
+}
+/* ===== 先輩カップルの声 ===== */
+.voice-cards {
+  display: flex; /* カードを横に並べる */
+  justify-content: center; /* カードを真ん中に寄せる */
+  gap: 48px; /* カードとカードの間隔 */
+}
+.voice-card {
+  width: 576px; /* カードの幅（2つ並べるので広め） */
+  background-color: #FFFFFF; /* カードの色（白） */
+  border-radius: 16px; /* 角を丸くする */
+  padding: 40px 36px; /* カードの中の余白 */
+  text-align: center; /* 文字を真ん中に */
+}
+.voice-text {
+  font-family: "Shippori Mincho", serif; /* 和文見出しのフォント */
+  font-size: 20px;
+  line-height: 1.8; /* 行の間隔 */
+  margin-bottom: 20px;
+}
+.voice-name {
+  font-size: 16px;
+  color: #C2A878; /* 名前をゴールドにする */
+}
+/* ===== 挙式までの流れ ===== */
+.step-card {
+  width: 384px; /* カードの幅 */
+  background-color: #FFFFFF; /* カードの色（白） */
+  border-radius: 16px; /* 角を丸くする */
+  padding: 40px 28px; /* カードの中の余白 */
+  text-align: center; /* 文字を真ん中に */
+}
+.step-label {
+  font-family: "Shippori Mincho", serif; /* 和文見出しのフォント */
+  font-size: 28px;
+  font-weight: 600;
+  color: #C2A878; /* STEPをゴールドにする */
+  margin-bottom: 16px;
+}
+.step-title {
+  font-family: "Shippori Mincho", serif;
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.step-desc {
+  font-size: 16px;
+  line-height: 1.8; /* 行の間隔 */
+}
+/* ===== 会場情報・アクセス ===== */
+.access-card {
+  width: 816px; /* カードの幅 */
+  background-color: #FFFFFF; /* カードの色（白） */
+  border-radius: 16px; /* 角を丸くする */
+  padding: 36px 48px; /* カードの中の余白 */
+  margin: 0 auto; /* カードを真ん中に */
+  text-align: left; /* 表の中の文字は左揃えにする */
+}
+.access-row {
+  display: flex; /* ラベルと内容を横に並べる */
+  padding: 18px 0; /* 行の上下の余白 */
+  border-bottom: 1px solid #EDE6DA; /* 行と行の間の線 */
+}
+.access-row:last-child { border-bottom: none; } /* 最後の行の線を消す */
+.access-label {
+  width: 160px; /* ラベルの幅 */
+  font-family: "Shippori Mincho", serif; /* 和文見出しのフォント */
+  font-size: 18px;
+  color: #C2A878; /* ラベルをゴールドにする */
+  flex-shrink: 0; /* ラベルの幅を固定する */
+}
+.access-value {
+  font-size: 16px;
+}
+/* ===== フッター ===== */
+.footer {
+  background-color: #4A3F35; /* フッターの背景色（チャコールブラウン） */
+  color: #FDFBF7; /* フッターの文字色（温かい白） */
+  text-align: center; /* 文字を真ん中に */
+  padding: 80px 0; /* フッターの上下の余白 */
+}
+.footer-name {
+  font-family: "Shippori Mincho", serif; /* 和文見出しのフォント */
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+.footer-info {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+.footer-instagram {
+  font-size: 16px;
+  color: #C2A878; /* Instagramをゴールドにする */
+  margin-bottom: 40px;
+}
+.footer .btn {
+  margin-bottom: 60px; /* ボタンとコピーライトの間隔 */
+}
+.footer-copy {
+  font-size: 12px;
+  color: #C2A878; /* コピーライトをゴールドにする */
+}
+/* ===== スマホ対応（画面幅768px以下） ===== */
+@media (max-width: 768px) {
+  /* ヒーロー：高さを低くして、文字を小さくする */
+  .hero {
+    height: 600px; /* ヒーローの高さを600pxにする */
+    padding: 0 24px 60px; /* 左右24px・下60pxの余白 */
+  }
+  .hero-en { font-size: 20px; }
+  .hero-title { font-size: 34px; }
+  .hero-catch { font-size: 20px; }
+
+  /* セクション：左右に余白をつける */
+  .section { padding: 56px 20px; }
+
+  /* カード：縦に並べる */
+  .cards, .plan-cards, .voice-cards {
+    flex-direction: column; /* カードを縦に並べる */
+    align-items: center; /* カードを真ん中に */
+    gap: 24px; /* カードとカードの間隔 */
+  }
+  .card, .plan-card, .reason-card, .step-card {
+    width: 100%; /* カードを画面いっぱいに広げる */
+    max-width: 384px; /* でも384pxよりは広がらない */
+  }
+  .voice-card {
+    width: 100%;
+    max-width: 576px;
+  }
+
+  /* アクセス：ラベルと内容を縦に並べる */
+  .access-card {
+    width: 100%;
+    padding: 28px 20px;
+  }
+  .access-row {
+    flex-direction: column; /* ラベルと内容を縦に並べる */
+    gap: 4px; /* ラベルと内容の間隔 */
+  }
+
+  /* フッター：上下の余白をせまくする */
+  .footer { padding: 56px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ヒーロー -->
+<section class="hero">
+  <p class="hero-en">Wedding Villa Lumière</p>
+  <h1 class="hero-title">ウェディングヴィラ ルミエール</h1>
+  <p class="hero-catch">人生でいちばん輝く日を、光の中で。</p>
+  <a class="btn" href="#contact">見学を予約する</a>
+</section>
+<!-- お悩み -->
+<section class="section">
+  <h2 class="section-title">こんなお悩みありませんか</h2>
+  <div class="cards">
+    <div class="card">自分たちらしい挙式にしたいけど、何から決めればいいかわからない</div>
+    <div class="card">ゲストのみんなに楽しんでもらえるか、不安でいっぱい</div>
+    <div class="card">予算が心配で、理想をあきらめないといけないのかな</div>
+  </div>
+</section>
+<!-- ウェディングプラン -->
+<section class="section plan">
+  <h2 class="section-title">ウェディングプラン</h2>
+  <p class="section-sub">ふたりにぴったりのプランを選んでください</p>
+  <div class="plan-cards">
+    <div class="plan-card">
+      <h3 class="plan-name">プライベートプラン</h3>
+      <p class="plan-guests">20名様</p>
+      <p class="plan-price">¥1,280,000</p>
+      <p class="plan-desc">大切な人だけと過ごす、少人数のあたたかい挙式</p>
+    </div>
+    <div class="plan-card">
+      <h3 class="plan-name">スタンダードプラン</h3>
+      <p class="plan-guests">50名様</p>
+      <p class="plan-price">¥2,480,000</p>
+      <p class="plan-desc">家族も友人も、みんなで祝う王道の挙式</p>
+    </div>
+    <div class="plan-card">
+      <h3 class="plan-name">プレミアムプラン</h3>
+      <p class="plan-guests">80名様</p>
+      <p class="plan-price">¥3,280,000</p>
+      <p class="plan-desc">ガーデンもチャペルも、まるごと貸し切りの特別な一日</p>
+    </div>
+  </div>
+</section>
+<!-- 選ばれる理由 -->
+<section class="section">
+  <h2 class="section-title">ルミエールが選ばれる理由</h2>
+  <div class="cards">
+    <div class="reason-card">
+      <h3 class="reason-title">光あふれるチャペル</h3>
+      <p class="reason-desc">朝の光が差し込むチャペルで、写真がぜんぶきれいに写ります</p>
+    </div>
+    <div class="reason-card">
+      <h3 class="reason-title">専属プランナーが担当</h3>
+      <p class="reason-desc">最初の相談から当日まで、同じプランナーがふたりに寄り添います</p>
+    </div>
+    <div class="reason-card">
+      <h3 class="reason-title">地元の旬のお料理</h3>
+      <p class="reason-desc">山梨の旬の食材を使ったコース料理で、ゲストをもてなします</p>
+    </div>
+  </div>
+</section>
+<!-- 先輩カップルの声 -->
+<section class="section">
+  <h2 class="section-title">先輩カップルの声</h2>
+  <div class="voice-cards">
+    <div class="voice-card">
+      <p class="voice-text">「ガーデンでの挙式、ゲストみんなが『すてきだった』って言ってくれました」</p>
+      <p class="voice-name">20代・カップル</p>
+    </div>
+    <div class="voice-card">
+      <p class="voice-text">「プランナーさんが私たちの『らしさ』をいちばんに考えてくれて、安心して当日を迎えられました」</p>
+      <p class="voice-name">30代・カップル</p>
+    </div>
+  </div>
+</section>
+<!-- 挙式までの流れ -->
+<section class="section">
+  <h2 class="section-title">挙式までの流れ</h2>
+  <div class="cards">
+    <div class="step-card">
+      <p class="step-label">STEP 1</p>
+      <h3 class="step-title">見学・相談する</h3>
+      <p class="step-desc">会場見学・電話・InstagramのDMで、ふたりの希望を教えてください</p>
+    </div>
+    <div class="step-card">
+      <p class="step-label">STEP 2</p>
+      <h3 class="step-title">プランを決める</h3>
+      <p class="step-desc">プランナーと一緒に、プラン・演出・お料理を決めていきます</p>
+    </div>
+    <div class="step-card">
+      <p class="step-label">STEP 3</p>
+      <h3 class="step-title">挙式当日</h3>
+      <p class="step-desc">光の中で、ふたりらしい一日を過ごしてください</p>
+    </div>
+  </div>
+</section>
+<!-- 会場情報・アクセス -->
+<section class="section">
+  <h2 class="section-title">会場情報・アクセス</h2>
+  <div class="access-card">
+    <div class="access-row">
+      <p class="access-label">住所</p>
+      <p class="access-value">山梨県富士河口湖町・河口湖のほとり</p>
+    </div>
+    <div class="access-row">
+      <p class="access-label">見学時間</p>
+      <p class="access-value">10:00–18:00</p>
+    </div>
+    <div class="access-row">
+      <p class="access-label">定休日</p>
+      <p class="access-value">火曜</p>
+    </div>
+    <div class="access-row">
+      <p class="access-label">駐車場</p>
+      <p class="access-value">あり</p>
+    </div>
+  </div>
+</section>
+<!-- フッター -->
+<footer class="footer" id="contact">
+  <p class="footer-name">ウェディングヴィラ ルミエール</p>
+  <p class="footer-info">山梨県富士河口湖町・河口湖のほとり</p>
+  <p class="footer-info">見学時間 10:00–18:00（火曜定休）</p>
+  <p class="footer-instagram">Instagram：@lumiere_wedding</p>
+  <a class="btn" href="#contact">見学を予約する</a>
+  <p class="footer-copy">© 2026 ウェディングヴィラ ルミエール</p>
+</footer>
+</body>
+</html>
