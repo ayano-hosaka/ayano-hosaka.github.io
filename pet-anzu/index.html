@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ペットサロン あんず｜山梨県甲府市・犬と猫のトリミングサロン</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;700&family=Zen+Maru+Gothic:wght@400;700;900&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ===== 色の指定 ===== */
+:root {
+  --base: #FDF8F1; /* ベース：クリーム色 */
+  --main: #4A3F35; /* メイン：こげ茶 */
+  --accent: #E2A06B; /* アクセント：あんず色 */
+  --white: #ffffff; /* 白 */
+}
+/* ===== 全体のリセット ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: "Zen Kaku Gothic New", "Zen Maru Gothic", sans-serif;
+  color: var(--main);
+  background: var(--base);
+}
+img { display: block; max-width: 100%; }
+/* ===== 見出しの共通設定 ===== */
+h2 {
+  font-family: "Shippori Mincho", serif;
+  font-size: 32px;
+  font-weight: 700;
+}
+/* ===== セクションの共通設定 ===== */
+section { padding: 80px 90px; }
+/* ===== ヒーロー ===== */
+.hero {
+  position: relative; /* 中の文字を写真の上に重ねるための基準 */
+  height: 720px;
+  padding: 0;
+  overflow: hidden; /* はみ出た写真を隠す */
+}
+.hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* 写真を枠いっぱいに広げる */
+}
+.hero-overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(253, 248, 241, 0.5); /* クリーム色を50%の濃さで重ねる */
+}
+.hero-text {
+  position: absolute;
+  top: 180px;
+  left: 90px;
+}
+.hero-shop {
+  font-family: "Shippori Mincho", serif;
+  font-size: 26px;
+  font-weight: 700;
+}
+.hero-catch {
+  font-family: "Shippori Mincho", serif;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 62px; /* 行の高さ */
+  width: 620px;
+  margin-top: 24px;
+}
+.hero-sub {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 16px;
+  margin-top: 30px;
+}
+.hero-btn {
+  display: inline-block;
+  width: 200px;
+  height: 56px;
+  line-height: 56px; /* 文字を上下の真ん中に置く */
+  text-align: center;
+  background: var(--accent);
+  color: #fff;
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none; /* 下線を消す */
+  border-radius: 28px; /* 角を丸くする */
+  margin-top: 40px;
+}
+/* ===== お悩み ===== */
+.worries-cards {
+  display: flex; /* カードを横に並べる */
+  justify-content: center; /* ← この1行を追加 */
+  gap: 20px; /* カード同士のすき間 */
+  margin-top: 50px;
+}
+.worry-card {
+  width: 300px;
+  height: 200px;
+  background: var(--white);
+  border-radius: 16px; /* 角を丸くする */
+  padding: 24px;
+  text-align: center; /* 中身を真ん中に寄せる */
+}
+.worry-emoji {
+  font-size: 28px;
+}
+.worry-text {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 26px; /* 行の高さ */
+  margin-top: 12px;
+}
+/* ===== メニュー・料金 ===== */
+.menu-cards {
+  display: flex; /* カードを横に並べる */
+  justify-content: center; /* カードのまとまりを真ん中に寄せる */
+  gap: 30px; /* カード同士のすき間 */
+  margin-top: 40px;
+}
+.menu-card {
+  width: 380px;
+  height: 280px;
+  background: var(--white);
+  border-radius: 16px; /* 角を丸くする */
+  padding: 24px;
+  text-align: center; /* 中身を真ん中に寄せる */
+}
+.menu-emoji {
+  font-size: 28px;
+}
+.menu-name {
+  font-family: "Shippori Mincho", serif;
+  font-size: 20px;
+  font-weight: 700;
+  margin-top: 6px;
+}
+.menu-price {
+  font-family: "Shippori Mincho", serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--accent); /* 値段はあんず色 */
+  margin-top: 6px;
+}
+.menu-desc {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 15px;
+  line-height: 24px; /* 行の高さ */
+  margin-top: 10px;
+}
+.menu-note {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 14px;
+  margin-top: 30px;
+}
+/* ===== 選ばれる理由 ===== */
+.reasons-cards {
+  display: flex;
+  flex-wrap: wrap; /* 2列に折り返す */
+  justify-content: center; /* カードのまとまりを真ん中に寄せる */
+  gap: 24px 40px; /* 縦のすき間24px、横のすき間40px */
+  margin-top: 50px;
+}
+.reason-card {
+  display: flex; /* 数字と文章を横に並べる */
+  align-items: center; /* 上下の真ん中にそろえる */
+  gap: 28px;
+  width: 600px;
+  height: 140px;
+  background: var(--white);
+  border-radius: 16px; /* 角を丸くする */
+  padding: 0 28px;
+}
+.reason-number {
+  font-family: "Shippori Mincho", serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--accent); /* 数字はあんず色 */
+}
+.reason-title {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+}
+.reason-desc {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 15px;
+  line-height: 24px; /* 行の高さ */
+  margin-top: 8px;
+}
+/* ===== お客様の声 ===== */
+.voices-cards {
+  display: flex; /* カードを横に並べる */
+  justify-content: center; /* カードのまとまりを真ん中に寄せる */
+  gap: 40px; /* カード同士のすき間 */
+  margin-top: 50px;
+}
+.voice-card {
+  display: flex;
+  flex-direction: column; /* 上から下に並べる */
+  width: 600px;
+  height: 220px;
+  background: var(--white);
+  border-radius: 16px; /* 角を丸くする */
+  padding: 28px 32px;
+}
+.voice-stars {
+  font-size: 18px;
+  color: var(--accent); /* 星はあんず色 */
+  letter-spacing: 2px; /* 星同士のすき間 */
+}
+.voice-text {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 28px; /* 行の高さ */
+  margin-top: 10px;
+}
+.voice-who {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 14px;
+  margin-top: auto; /* 下に寄せる */
+}
+/* ===== 施術の流れ ===== */
+.flow-cards {
+  display: flex; /* カードを横に並べる */
+   justify-content: center; /* ← この1行を追加 */
+  gap: 20px; /* カード同士のすき間 */
+  margin-top: 50px;
+}
+.flow-card {
+  width: 300px;
+  height: 280px;
+  background: var(--white);
+  border-radius: 16px; /* 角を丸くする */
+  padding: 28px 24px;
+  text-align: center; /* 中身を真ん中に寄せる */
+}
+.flow-number {
+  width: 56px;
+  height: 56px;
+  line-height: 56px; /* 数字を上下の真ん中に置く */
+  margin: 0 auto; /* 左右の真ん中に置く */
+  background: var(--accent);
+  color: #fff;
+  font-family: "Shippori Mincho", serif;
+  font-size: 24px;
+  font-weight: 700;
+  border-radius: 50%; /* 丸くする */
+}
+.flow-title {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  margin-top: 20px;
+}
+.flow-desc {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 15px;
+  line-height: 24px; /* 行の高さ */
+  margin-top: 10px;
+}
+/* ===== 店舗情報・アクセス ===== */
+.access-inner {
+  display: flex; /* 左の情報と右の地図を横に並べる */
+  justify-content: space-between; /* 左右に広げる */
+  align-items: flex-start; /* 上でそろえる */
+  margin-top: 50px;
+}
+.access-info {
+  width: 610px;
+}
+.access-row {
+  display: flex; /* ラベルと内容を横に並べる */
+  align-items: center; /* 上下の真ん中にそろえる */
+  height: 50px;
+  border-bottom: 1px solid #E5D9CC; /* 区切り線 */
+}
+.access-row:first-child {
+  border-top: 1px solid #E5D9CC; /* 一番上の区切り線 */
+}
+.access-label {
+  width: 130px;
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent); /* ラベルはあんず色 */
+}
+.access-value {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 16px;
+}
+.access-map {
+  width: 560px;
+  height: 280px;
+  background: #F3EAE0; /* 地図の場所の色 */
+  border-radius: 16px; /* 角を丸くする */
+  display: flex;
+  flex-direction: column; /* ピンとMAPを縦に並べる */
+  align-items: center;
+  justify-content: center;
+}
+.access-map-pin {
+  font-size: 32px;
+}
+.access-map-text {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  margin-top: 12px;
+}
+/* ===== フッター ===== */
+.footer {
+  background: var(--main); /* こげ茶 */
+  color: var(--base); /* 文字はクリーム色 */
+  text-align: center; /* 中身を真ん中に寄せる */
+  padding: 56px 90px 54px;
+}
+.footer-shop {
+  font-family: "Shippori Mincho", serif;
+  font-size: 24px;
+  font-weight: 700;
+}
+.footer-catch {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 16px;
+  color: var(--accent); /* キャッチはあんず色 */
+  margin-top: 12px;
+}
+.footer-btn {
+  display: inline-block;
+  width: 200px;
+  height: 56px;
+  line-height: 56px; /* 文字を上下の真ん中に置く */
+  background: var(--accent);
+  color: #fff;
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none; /* 下線を消す */
+  border-radius: 28px; /* 角を丸くする */
+  margin-top: 32px;
+}
+.footer-info {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 14px;
+  margin-top: 32px;
+}
+.footer-copy {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 12px;
+  margin-top: 16px;
+}
+/* ===== スマホ対応（画面幅768px以下） ===== */
+@media (max-width: 768px) {
+  section { padding: 60px 20px; }
+  h2 { font-size: 28px; }
+  /* ヒーロー */
+  .hero { height: 560px; }
+  .hero-text { top: 120px; left: 20px; right: 20px; }
+  .hero-shop { font-size: 22px; }
+  .hero-catch { font-size: 30px; line-height: 44px; width: auto; }
+  .hero-sub { font-size: 14px; }
+  /* お悩み・施術の流れ */
+  .worries-cards, .flow-cards { flex-direction: column; align-items: center; }
+  .worry-card, .flow-card { width: 100%; max-width: 335px; height: auto; }
+  /* メニュー・料金 */
+  .menu-cards { flex-direction: column; align-items: center; }
+  .menu-card { width: 100%; max-width: 335px; height: auto; }
+  /* 選ばれる理由 */
+  .reasons-cards { flex-direction: column; align-items: center; }
+  .reason-card { width: 100%; max-width: 335px; height: auto; padding: 20px; gap: 16px; }
+  /* お客様の声 */
+  .voices-cards { flex-direction: column; align-items: center; }
+  .voice-card { width: 100%; max-width: 335px; height: auto; }
+  .voice-who { margin-top: 20px; }
+  /* 店舗情報・アクセス */
+  .access-inner { flex-direction: column; }
+  .access-info { width: 100%; }
+  .access-row { height: auto; padding: 12px 0; }
+  .access-label { width: 110px; flex-shrink: 0; }
+  .access-map { width: 100%; height: 220px; margin-top: 30px; }
+  /* フッター */
+  .footer { padding: 48px 20px 40px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ヒーロー -->
+<section class="hero">
+  <img src="hero.webp" alt="トリミング中のトイプードルとトリマーさん">
+  <div class="hero-overlay"></div>
+  <div class="hero-text">
+    <p class="hero-shop">ペットサロン あんず</p>
+    <h1 class="hero-catch">ふわふわのしあわせを、あなたの家族に。</h1>
+    <p class="hero-sub">山梨県甲府市・犬と猫のトリミングサロン</p>
+    <a class="hero-btn" href="#">予約する</a>
+  </div>
+</section>
+<!-- お悩み -->
+<section class="worries">
+  <h2>こんなお悩み、ありませんか？</h2>
+  <div class="worries-cards">
+    <div class="worry-card">
+      <p class="worry-emoji">😟</p>
+      <p class="worry-text">初めてのサロンで、うちの子が緊張しないか心配</p>
+    </div>
+    <div class="worry-card">
+      <p class="worry-emoji">✂️</p>
+      <p class="worry-text">カットが思った通りにならなかったことがある</p>
+    </div>
+    <div class="worry-card">
+      <p class="worry-emoji">🐾</p>
+      <p class="worry-text">爪切りや耳掃除が、おうちではできない</p>
+    </div>
+    <div class="worry-card">
+      <p class="worry-emoji">🚗</p>
+      <p class="worry-text">送り迎えが大変で、サロンに行けない</p>
+    </div>
+  </div>
+</section>
+<!-- メニュー・料金 -->
+<section class="menu">
+  <h2>メニュー・料金</h2>
+  <div class="menu-cards">
+    <div class="menu-card">
+      <p class="menu-emoji">🧴</p>
+      <h3 class="menu-name">シャンプーコース</h3>
+      <p class="menu-price">¥3,800〜</p>
+      <p class="menu-desc">シャンプー・ドライ・ブラッシング・爪切り・耳掃除</p>
+    </div>
+    <div class="menu-card">
+      <p class="menu-emoji">✂️</p>
+      <h3 class="menu-name">カット＆シャンプーコース</h3>
+      <p class="menu-price">¥6,800〜</p>
+      <p class="menu-desc">シャンプーコース＋カット・スタイリング</p>
+    </div>
+    <div class="menu-card">
+      <p class="menu-emoji">✨</p>
+      <h3 class="menu-name">プレミアムフルコース</h3>
+      <p class="menu-price">¥9,800〜</p>
+      <p class="menu-desc">カット＆シャンプー＋歯磨き・肉球ケア・写真付きレポート</p>
+    </div>
+  </div>
+  <p class="menu-note">※料金は小型犬の目安です。中・大型犬は別料金となります。</p>
+</section>
+<!-- 選ばれる理由 -->
+<section class="reasons">
+  <h2>選ばれる理由</h2>
+  <div class="reasons-cards">
+    <div class="reason-card">
+      <p class="reason-number">01</p>
+      <div>
+        <h3 class="reason-title">わんちゃん・ねこちゃんにやさしい施術</h3>
+        <p class="reason-desc">無理をさせず、休憩を入れながらていねいに</p>
+      </div>
+    </div>
+    <div class="reason-card">
+      <p class="reason-number">02</p>
+      <div>
+        <h3 class="reason-title">飼い主への丁寧なカウンセリング</h3>
+        <p class="reason-desc">体調や性格、カットの希望をじっくり聞きます</p>
+      </div>
+    </div>
+    <div class="reason-card">
+      <p class="reason-number">03</p>
+      <div>
+        <h3 class="reason-title">施術の写真付きレポート</h3>
+        <p class="reason-desc">施術の様子を写真でお渡しします</p>
+      </div>
+    </div>
+    <div class="reason-card">
+      <p class="reason-number">04</p>
+      <div>
+        <h3 class="reason-title">送迎サービスあり（要相談）</h3>
+        <p class="reason-desc">送り迎えが大変な方も安心です</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- お客様の声 -->
+<section class="voices">
+  <h2>お客様の声</h2>
+  <div class="voices-cards">
+    <div class="voice-card">
+      <p class="voice-stars">★★★★★</p>
+      <p class="voice-text">「初めてのサロンだったのに、うちの子が全然緊張してなくてびっくりしました」</p>
+      <p class="voice-who">🐶 20代・トイプードルの飼い主</p>
+    </div>
+    <div class="voice-card">
+      <p class="voice-stars">★★★★★</p>
+      <p class="voice-text">「カットがすごくかわいくて、写真をいっぱい撮っちゃいました」</p>
+      <p class="voice-who">🐕 30代・柴犬の飼い主</p>
+    </div>
+  </div>
+</section>
+<!-- 施術の流れ -->
+<section class="flow">
+  <h2>施術の流れ</h2>
+  <div class="flow-cards">
+    <div class="flow-card">
+      <p class="flow-number">1</p>
+      <h3 class="flow-title">予約・相談する</h3>
+      <p class="flow-desc">電話・InstagramのDMで、わんちゃん・ねこちゃんのことを教えてください</p>
+    </div>
+    <div class="flow-card">
+      <p class="flow-number">2</p>
+      <h3 class="flow-title">カウンセリング</h3>
+      <p class="flow-desc">体調や性格、カットの希望をじっくり聞きます</p>
+    </div>
+    <div class="flow-card">
+      <p class="flow-number">3</p>
+      <h3 class="flow-title">施術</h3>
+      <p class="flow-desc">やさしく、ていねいに。休憩をはさみながら進めます</p>
+    </div>
+    <div class="flow-card">
+      <p class="flow-number">4</p>
+      <h3 class="flow-title">お迎え</h3>
+      <p class="flow-desc">ふわふわになったうちの子と、写真付きレポートをお渡しします</p>
+    </div>
+  </div>
+</section>
+<!-- 店舗情報・アクセス -->
+<section class="access">
+  <h2>店舗情報・アクセス</h2>
+  <div class="access-inner">
+    <div class="access-info">
+      <div class="access-row">
+        <p class="access-label">住所</p>
+        <p class="access-value">山梨県甲府市・あんず通り</p>
+      </div>
+      <div class="access-row">
+        <p class="access-label">営業時間</p>
+        <p class="access-value">10:00–19:00</p>
+      </div>
+      <div class="access-row">
+        <p class="access-label">定休日</p>
+        <p class="access-value">水曜</p>
+      </div>
+      <div class="access-row">
+        <p class="access-label">駐車場・送迎</p>
+        <p class="access-value">駐車場あり／送迎あり（要相談）</p>
+      </div>
+    </div>
+    <div class="access-map">
+      <p class="access-map-pin">📍</p>
+      <p class="access-map-text">MAP</p>
+    </div>
+  </div>
+</section>
+<!-- フッター -->
+<footer class="footer">
+  <p class="footer-shop">ペットサロン あんず</p>
+  <p class="footer-catch">ふわふわのしあわせを、あなたの家族に。</p>
+  <a class="footer-btn" href="#">予約する</a>
+  <p class="footer-info">山梨県甲府市・あんず通り｜10:00–19:00｜定休日：水曜</p>
+  <p class="footer-copy">© 2026 ペットサロン あんず</p>
+</footer>
+</body>
+</html>
